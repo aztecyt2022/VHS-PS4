@@ -7,9 +7,30 @@ INSTALL
      To start it at every boot, add VSH_PS4_V2.9.3.bin to GoldHEN Autorun.
   3. Wait for "VSH PS4 ... ready - press L3+R3" (a few seconds;
      about 25 seconds right after boot), then press L3 + R3.
+-----------------
+
+
+<img width="299" height="332" alt="Screenshot_20261218_122606" src="https://github.com/user-attachments/assets/e5b9080f-2f88-4607-bf42-c3d55ac3bd89" />
+<img width="301" height="333" alt="Screenshot_20261218_122536" src="https://github.com/user-attachments/assets/3a540762-d9a2-465b-830a-b95e153d18f8" />
+<img width="290" height="325" alt="Screenshot_20261218_122427" src="https://github.com/user-attachments/assets/5776508f-8860-443d-bbda-fabfdf939d49" />
+<img width="301" height="329" alt="dsfdsfdsfsfsd" src="https://github.com/user-attachments/assets/c6e09a48-5a85-4b90-8f4e-bbd83e2ee3ff" />
 
 
 
+
+-----------------
+
+<img width="1048" height="580" alt="Screenshot_20261218_122520" src="https://github.com/user-attachments/assets/76fa88bd-34cd-4ba8-bea2-13385ce25278" />
+<img width="1047" height="579" alt="Screenshot_20261218_122500" src="https://github.com/user-attachments/assets/71cb067b-c009-4502-87d9-1ce3f6b766a7" />
+
+
+
+-----------------
+
+
+
+
+-----------------
 
 New
 - New name on screen: VSH PS4, in the menu title, header and pop-ups. Files on the console keep their names (/data/R3DVSH).

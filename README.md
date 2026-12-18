@@ -1,10 +1,6 @@
 # VHS-PS4
 The A.I.O tool for the ps4 system. 
 
-
-
-VSH PS4 V2.5B4
-
 New
 - New name on screen: VSH PS4, in the menu title, header and pop-ups. Files on the console keep their names (/data/R3DVSH).
 - Menu settings (new submenu; Left/Right changes a value; settings are saved between boots):

@@ -1,5 +1,11 @@
 # VSH-PS4
 The A.I.O tool for the ps4 system. 
+No Source code in this repo.
+Source is private
+
+
+
+
 
 INSTALL
   1. Copy VSH_PS4_V2.9.3.bin to /data/payloads/ on the PS4 (FTP or USB).

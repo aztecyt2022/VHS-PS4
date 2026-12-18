@@ -1,0 +1,247 @@
+VSH PS4 V2.9.5
+==============
+- Cleanup: removed dead code left over from the retired R3DLog / R3DCtl
+  (unused menu entries, actions, state and macros). No feature change.
+- Runs a little leaner: the header status refresh no longer checks two
+  extra files and parses log=/ctl= every cycle.
+
+VSH PS4 V2.9.4
+==============
+- Fix: editing GoldHEN plugins no longer flattens plugins.ini. The whole
+  file - comments, blank lines and per-title [CUSAxxxxx] sections (e.g.
+  ElysiumNet per game) - is now kept exactly as it is; only the [default]
+  section is replaced with the plugins turned on for all games, and a
+  [default] section is appended if the file has none.
+
+VSH PS4 V2.9.3
+==============
+- New Tools > Network info: IP, subnet, gateway, primary/secondary DNS,
+  MAC, MTU, connection type, and (on Wi-Fi) SSID and signal. X refreshes.
+
+VSH PS4 V2.9.2
+==============
+- Removed the kernel dumper (VSH Control > Dump kernel) and its loader
+  code. The standalone PC tool (tools/ps4_kdump.py) is unaffected.
+
+VSH PS4 V2.9.1
+==============
+- Removed the duplicate "GoldHEN" row from System shortcuts (it just
+  reopened the main-menu GoldHEN screen). The Themes / colors row stays.
+
+VSH PS4 V2.9  (release)
+=======================
+Rolls up the 2.8 beta series into a release:
+- Themes: top bar, background and hover bar colors set separately from a
+  19-color palette; reached from Menu settings or the Themes shortcut.
+- System shortcuts: Themes / colors, GoldHEN, Network, and Remote Play
+  connection settings added.
+- Kernel dump (R3D/VSH Control > Dump kernel) with on-screen progress.
+- Fan settings work on 14.02 (direct ioctl); crash-safe settings saving.
+- "R3D options" renamed to "VSH Control".
+- Housekeeping: logs capped at 256 KiB, warning-clean build.
+Loader 3.4. Tested on fw 9.00 and 14.02 with GoldHEN.
+
+VSH PS4 V2.8B10
+===============
+- System shortcuts: added a "GoldHEN" row that opens the built-in GoldHEN
+  menu (Plugins / Cheats).
+
+VSH PS4 V2.8B9
+==============
+- System shortcuts: added "Network" and "Remote Play connection settings".
+
+VSH PS4 V2.8B8
+==============
+- Themes menu: the three menu colors can now be set separately -
+  Top bar color, Background color, and Hover bar color - each chosen
+  from a 19-color palette (Crimson, Red, Orange, Amber, Gold, Lime,
+  Green, Teal, Cyan, Sky, Blue, Indigo, Violet, Purple, Magenta, Pink,
+  Silver, White, Slate). Background is applied as a dark tint.
+- Reached from Menu settings > "Colors / theme", and from a new
+  "Themes / colors" row at the top of System shortcuts.
+- Existing single-theme setting is carried over to all three colors on
+  first load; settings file now stores coltop / colbg / colbar.
+
+VSH PS4 V2.8B7
+==============
+- "R3D options" renamed to "VSH Control" (menu label and all its submenu
+  titles). No functional change.
+
+VSH PS4 V2.8B6
+==============
+- Housekeeping: loader.log now caps at 256 KiB (like the menu log) instead of
+  growing forever. Removed dead code (unused net function pointers, unused
+  variable) so the build is warning-clean. Loader 3.4. No behaviour change.
+
+VSH PS4 V2.8B5
+==============
+- Kernel dump now shows on-screen notifications at checkpoints: connecting,
+  kernel base found, 25/50/75% progress, and done. Loader 3.3.
+- Build now rebuilds when loader headers (web/remote/kdump) change.
+
+VSH PS4 V2.8B4
+==============
+- New R3D options > Dump kernel: saves 64 MiB of kernel memory to
+  /data/R3DVSH/kdump.bin. Uses the already-running ps4debug-ng payload over
+  localhost (read-only: KERN_BASE + KERN_READ only, never a kernel write).
+  Zero-fills any pages ps4debug refuses. Loader 3.2.
+
+VSH PS4 V2.8B3
+==============
+- Settings (theme, position, size, combo, clock, temp warning, web panel,
+  fan) are saved crash-safe: written to a new file and swapped in, with a
+  backup (settings.ini.bak). If settings.ini is missing or cut short, the
+  menu loads the backup instead of falling back to the defaults.
+
+VSH PS4 V2.8B2
+==============
+- Fix: Fan settings said "unsupported firmware" on 14.02. The loader (3.1)
+  now sets the fan threshold itself (ioctl on /dev/icc_fan, the same call
+  the payload makes), so no firmware table is needed. The bundled payload
+  is only used if that fails.
+
+VSH PS4 V2.8B1
+==============
+- R3D options split into submenus: Update blocking, Fan settings, Web panel.
+- New Fan settings: fan starts at 15 / 25 / 30 / 40 / 45 / 50 / 60 C, plus
+  "Apply at startup" (re-applies the saved temperature when VSH PS4 starts).
+  The ps4-fan-threshold payload is built in; one copy, the loader (3.0) sets
+  the temperature byte when sending it.
+
+VSH PS4 V2.7B4
+==============
+- Fix: ShellUI crash when launching homebrew apps. Homebrew runs as a
+  "mini app", which the menu did not see, so it kept the controller while
+  the app took over. The menu now also watches mini apps, lets go of the
+  controller before any launch, and the loader (2.9) signals every launch
+  (menu and web panel) so the menu stands down in time.
+
+VSH PS4 V2.7B3
+==============
+- Fix: web panel "Send notification". The status page redrew itself every
+  5 seconds and after each button, wiping the message box while you typed.
+  Now only the on/off values refresh; the box clears after sending, Enter
+  sends, empty messages are refused (loader 2.8).
+
+VSH PS4 V2.7B2
+==============
+- Fix: ShellUI crashes. Loading VSH PS4 again (e.g. a new version) put a
+  second copy of the menu into the same ShellUI, chaining its hooks until
+  ShellUI crashed. The loader (2.7) now records the copy it loaded and never
+  loads another into that ShellUI: same version is reused; a newer version
+  waits for a restart (PS4 restart or Tools > Restart ShellUI) and says so.
+
+VSH PS4 V2.7B1
+==============
+- R3DLog retired: removed from the bundle, R3D options, log viewer and web
+  panel. A running R3DLog is asked to stop and R3DLog.bin is removed from
+  /data/payloads (saved logs in /data/R3DLog are kept). Loader 2.6.
+- One build again: the separate public build is gone (it only differed by
+  R3DLog).
+
+VSH PS4 V2.6B6
+==============
+- Fix: web panel stuck on "loading..." (script error in the page) (loader 2.5).
+
+VSH PS4 V2.6B5
+==============
+- Fix: switching the web panel off, or stopping the loader, closes it at
+  once instead of after the next browser request (loader 2.4).
+
+VSH PS4 V2.6B4
+==============
+- Fix: stopping or replacing the loader now also shuts the web panel down,
+  so the new version can take over port 8080 (loader 2.3).
+
+VSH PS4 V2.6B3
+==============
+- Remote control commands removed (no r3dctl command files). The web panel
+  keeps launch / close and "Send notification".
+- Loader 2.2 only cleans up the old R3DCtl payload (stops it, removes
+  /data/R3DCtl and R3DCtl.bin).
+
+VSH PS4 V2.6B2
+==============
+- R3DCtl retired: its remote control (ping, launch, close, running, apps,
+  notify) is now built into the VSH PS4 loader (2.1), same command files, so
+  the PC r3dctl script keeps working. No separate payload to start.
+- An old R3DCtl payload still running is told to quit; R3DCtl.bin is removed
+  from /data/payloads.
+- R3DCtl entry removed from R3D options and the web panel.
+- Web panel: "Send notification" (shows text on the TV).
+- Both builds about 75 KB smaller.
+
+VSH PS4 V2.6B1
+==============
+- New web panel (loader 2.0): http://<console ip>:8080 with status, file
+  manager, game launcher, payload sender and logs. FTP stays GoldHEN's own
+  (port 2121); the panel links to it.
+- R3D options -> "Web panel" on/off toggle, shows the address when on.
+- Public build (VSH_PS4_V2.6B1_PUBLIC.bin, make PUBLIC=1): R3DLog removed,
+  PS4 A.U.B and R3DCtl kept.
+
+VSH PS4 V2.5B6
+==============
+- R3DLog 1.20 and R3DCtl 1.00 are now built into VSH PS4 as well, like
+  PS4 A.U.B. The loader writes R3DLog.bin and R3DCtl.bin to /data/payloads
+  when they are missing or different, so R3D options -> R3DLog / R3DCtl
+  start and stop with no separate install.
+- Loader 1.9.
+
+VSH PS4 V2.5B5
+==============
+- PS4 A.U.B 1.36 is now built into VSH PS4. The loader writes it to
+  /data/payloads/PS4AUB.bin when it is missing or older, so R3D options ->
+  PS4 A.U.B / Game updates / Firmware updates work with no separate install.
+- A.U.B 1.36: the "update for your game held until you close the game"
+  pop-up now shows once per check instead of once per held update (it could
+  appear about 10 times), and no longer repeats when many updates are held.
+- Loader 1.8.
+
+VSH PS4 V2.5B4 (formerly R3DVSH 2.41)
+=====================================
+
+NEW
+- New name on screen: VSH PS4 (menu title, header and pop-ups).
+  Files on the console keep their names (/data/R3DVSH).
+- Menu settings (new submenu, Left/Right to change, saved between boots):
+  theme (Crimson, Blue, Green, Purple, Orange, Silver), position, size,
+  open button (L3+R3, L1+R1+Square or L2+R2+Triangle), clock in the header,
+  CPU temperature warning (off / 70 / 75 / 80 / 85 C).
+- Games / Homebrew:
+  - Favorites: [] adds or removes a game; favorites are listed first (*).
+  - Recently played: the 5 most recent games come next, then A-Z.
+  - Game info: /\ shows title ID, version, installed update, sizes,
+    A.U.B update status, favorite and recently-played rank.
+- Tools (new submenu):
+  - Recent payloads: the last 10 payloads sent, X sends again.
+  - Storage by game: installed games sorted by size, with the total.
+  - Back up saves to USB / Restore saves from USB (FAT32 or exFAT).
+    Before a restore, the current save is copied to /data/R3DVSH/save_safety.
+  - Log viewer: R3DLog, PS4 A.U.B, loader and menu logs (newest at the bottom).
+  - Restart ShellUI (with confirm); the menu comes back about 25 s later.
+- System shortcuts: Automatic downloads (to turn off update file downloads).
+- Clock in the header (12-hour).
+- CPU temperature warning pop-up, also while playing (checked by the loader).
+
+FIXES
+- In-game ShellUI crash: the menu now does nothing at all while a game runs,
+  and the loader never loads it into ShellUI while a game is up.
+- Menu shown twice: older copies left in ShellUI could take control again.
+  Now only the version the loader names can be active.
+- Menu stuck on screen: a copy that has to step aside now closes instantly.
+- Loader stopped working after loading the menu (bad text table in the loader).
+- The menu log is kept across ShellUI restarts (useful after a crash).
+
+CHANGES
+- 12 rows on screen (was 10); main menu adds Tools and Menu settings.
+- Payload file in this folder is now VSH_PS4_V<version>.bin.
+
+KNOWN LIMITS / NOT YET TESTED
+- Controller battery is not shown: the system does not expose it.
+- Recently played for games started from the home screen and the USB save
+  backup/restore have not been tested on a console yet.
+- Save backups are encrypted for the console and user: restore them on the
+  same console and user.
+
+Loader 1.7 (inside the payload). Tested on fw 9.00 and 14.02 with GoldHEN.

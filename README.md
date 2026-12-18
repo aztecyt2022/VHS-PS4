@@ -1,6 +1,16 @@
 # VHS-PS4
 The A.I.O tool for the ps4 system. 
 
+INSTALL
+  1. Copy VSH_PS4_V2.9.3.bin to /data/payloads/ on the PS4 (FTP or USB).
+  2. Start it: GoldHEN -> Payloads -> VSH_PS4_V2.9.3.bin
+     To start it at every boot, add VSH_PS4_V2.9.3.bin to GoldHEN Autorun.
+  3. Wait for "VSH PS4 ... ready - press L3+R3" (a few seconds;
+     about 25 seconds right after boot), then press L3 + R3.
+
+
+
+
 New
 - New name on screen: VSH PS4, in the menu title, header and pop-ups. Files on the console keep their names (/data/R3DVSH).
 - Menu settings (new submenu; Left/Right changes a value; settings are saved between boots):

@@ -1,15 +1,12 @@
 No other apps ripped for this. VSH WAS THE BASE INSPIRATION. NO SOURCE CODE WAS USED FOR THIS!
 -----------------
-
 Mod menus may not be updated.
 so if you have a newer version of the menu do not load another from here it will overwrite it!
-
 -----------------
 
 
 -----------------
 THIS WAS BUILT ON MY OWN TIME OVER THE LAST 8 MONTHS GIVE OR TAKE!
------------------
 -----------------
 
 
